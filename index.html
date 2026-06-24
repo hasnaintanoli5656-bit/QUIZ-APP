@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Quiz App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+        }
+
+        .header-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-box h1 {
+            font-size: 24px;
+            color: #1e1b4b;
+            font-weight: 700;
+        }
+
+        #timer {
+            background: #ffe4e6;
+            color: #e11d48;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e2e8f0;
+            margin-bottom: 25px;
+        }
+
+        #ques {
+            font-size: 20px;
+            color: #1e293b;
+            margin-bottom: 25px;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .options-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .option-card:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .option-card input[type="radio"] {
+            margin-right: 15px;
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+            cursor: pointer;
+        }
+
+        .option-card label {
+            font-size: 16px;
+            color: #475569;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 400;
+        }
+
+        #btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        #btn:hover:not(:disabled) {
+            background: #4338ca;
+        }
+
+        #btn:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        #result-text {
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        #score-text {
+            margin-top: 8px;
+            font-size: 18px;
+            color: #1e293b;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div class="header-box">
+            <h1>Quiz App </h1>
+            <h1 id="timer">15:00</h1>
+        </div>
+        <hr>
+        
+        <h2 id="ques">Loading Question...</h2>
+        
+        <div class="options-wrapper">
+            <div class="option-card">
+                <input onclick="checkQues()" type="radio" name="ans" id="r1">
+                <label id="opt1" for="r1"></label>
+            </div>
+            
+            <div class="option-card">
+                <input onclick="checkQues()" type="radio" name="ans" id="r2">
+                <label id="opt2" for="r2"></label>
+            </div>
+            
+            <div class="option-card">
+                <input onclick="checkQues()" type="radio" name="ans" id="r3">
+                <label id="opt3" for="r3"></label>
+            </div>
+        </div>
+
+        <button disabled id="btn" onclick="nextQues()">Next Question</button>
+        
+        <div id="result-text"></div>
+        <div id="score-text">Score: 0</div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
